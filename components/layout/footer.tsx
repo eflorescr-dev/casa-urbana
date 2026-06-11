@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Phone, MapPin, Mail, Instagram, Facebook } from 'lucide-react'
+import { Phone, MapPin, Mail, Instagram } from 'lucide-react'
 import { getSiteSettings } from '@/lib/get-site-settings'
 import { getCategories } from '@/lib/get-categories'
 
@@ -120,17 +120,6 @@ export async function Footer() {
                   aria-label="Instagram"
                 >
                   <Instagram className="h-5 w-5" />
-                </a>
-              )}
-              {settings.facebook_url && (
-                <a
-                  href={settings.facebook_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  aria-label="Facebook"
-                >
-                  <Facebook className="h-5 w-5" />
                 </a>
               )}
             </div>

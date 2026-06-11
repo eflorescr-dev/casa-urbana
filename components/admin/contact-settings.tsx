@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Loader2, Save, Phone, Mail, MapPin, Instagram, Facebook, MessageCircle } from 'lucide-react'
+import { Loader2, Save, Phone, Mail, MapPin, Instagram, MessageCircle } from 'lucide-react'
 import type { SiteSettings } from '@/lib/types'
 
 interface ContactSettingsProps {
@@ -23,7 +23,6 @@ export function ContactSettings({ settings }: ContactSettingsProps) {
     city: settings.city,
     country: settings.country,
     instagram_url: settings.instagram_url,
-    facebook_url: settings.facebook_url,
     whatsapp_message: settings.whatsapp_message,
   })
   const [isSaving, setIsSaving] = useState(false)
@@ -188,18 +187,6 @@ export function ContactSettings({ settings }: ContactSettingsProps) {
               value={form.instagram_url}
               onChange={(e) => update('instagram_url', e.target.value)}
               placeholder="https://instagram.com/casaurbana"
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="facebook_url" className="flex items-center gap-1.5">
-              <Facebook className="h-3.5 w-3.5" />
-              Facebook
-            </Label>
-            <Input
-              id="facebook_url"
-              value={form.facebook_url}
-              onChange={(e) => update('facebook_url', e.target.value)}
-              placeholder="https://facebook.com/casaurbana"
             />
           </div>
         </CardContent>

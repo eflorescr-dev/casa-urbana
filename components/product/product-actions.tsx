@@ -6,10 +6,8 @@ import { MessageCircle, QrCode, Link as LinkIcon, Check } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
 import {
   WhatsappShareButton,
-  FacebookShareButton,
   TwitterShareButton,
   WhatsappIcon,
-  FacebookIcon,
   XIcon,
 } from 'react-share'
 import type { ProductWithCategory } from '@/lib/types'
@@ -77,9 +75,6 @@ export function ProductActions({ product, whatsappNumber, productUrl }: ProductA
           <WhatsappShareButton url={productUrl} title={shareTitle}>
             <WhatsappIcon size={40} round />
           </WhatsappShareButton>
-          <FacebookShareButton url={productUrl}>
-            <FacebookIcon size={40} round />
-          </FacebookShareButton>
           <TwitterShareButton url={productUrl} title={shareTitle}>
             <XIcon size={40} round />
           </TwitterShareButton>
