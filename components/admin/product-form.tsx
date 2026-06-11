@@ -16,7 +16,18 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { AlertCircle, Loader2, Upload, X, ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
+import { AlertCircle, Loader2, Upload, X, ArrowLeft, ChevronLeft, ChevronRight, Trash2 } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Category, Product } from '@/lib/types'
@@ -41,6 +52,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
   const [error, setError] = useState('')
   const [images, setImages] = useState<string[]>(product?.images || [])
   const [isUploading, setIsUploading] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
 
   const [formData, setFormData] = useState({
     name: product?.name || '',
@@ -119,6 +131,27 @@ export function ProductForm({ product, categories }: ProductFormProps) {
       const next = [...prev]
       ;[next[index], next[targetIndex]] = [next[targetIndex], next[index]]
       return next
+    })
+  }
+
+  const handleDelete = async () => {
+    if (!product) return
+
+    setIsDeleting(true)
+    setError('')
+
+    const supabase = createClient()
+    const { error: deleteError } = await supabase.from('products').delete().eq('id', product.id)
+
+    if (deleteError) {
+      setError('No se pudo eliminar el producto.')
+      setIsDeleting(false)
+      return
+    }
+
+    startTransition(() => {
+      router.push('/admin/productos')
+      router.refresh()
     })
   }
 
@@ -478,23 +511,59 @@ export function ProductForm({ product, categories }: ProductFormProps) {
       </div>
 
       {/* Actions */}
-      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:gap-4">
-        <Link href="/admin/productos" className="w-full sm:w-auto">
-          <Button type="button" variant="outline" className="w-full gap-2 sm:w-auto">
-            <ArrowLeft className="h-4 w-4" />
-            Cancelar
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <Link href="/admin/productos" className="w-full sm:w-auto">
+            <Button type="button" variant="outline" className="w-full gap-2 sm:w-auto">
+              <ArrowLeft className="h-4 w-4" />
+              Cancelar
+            </Button>
+          </Link>
+          <Button type="submit" disabled={isPending || isUploading || isDeleting} className="w-full sm:w-auto">
+            {isPending ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Guardando...
+              </>
+            ) : (
+              product ? 'Guardar Cambios' : 'Crear Producto'
+            )}
           </Button>
-        </Link>
-        <Button type="submit" disabled={isPending || isUploading} className="w-full sm:w-auto">
-          {isPending ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Guardando...
-            </>
-          ) : (
-            product ? 'Guardar Cambios' : 'Crear Producto'
-          )}
-        </Button>
+        </div>
+
+        {product && (
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full gap-2 border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive sm:w-auto"
+                disabled={isPending || isUploading || isDeleting}
+              >
+                <Trash2 className="h-4 w-4" />
+                Eliminar producto
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>¿Eliminar producto?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Se eliminará permanentemente &quot;{product.name}&quot;. Esta acción no se puede deshacer.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel disabled={isDeleting}>Cancelar</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={handleDelete}
+                  disabled={isDeleting}
+                  className="bg-destructive text-white hover:bg-destructive/90"
+                >
+                  {isDeleting ? 'Eliminando...' : 'Eliminar'}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        )}
       </div>
     </form>
   )

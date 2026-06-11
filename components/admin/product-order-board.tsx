@@ -9,7 +9,17 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
-import { Check, ChevronDown, ChevronUp, GripVertical, Loader2, Save, RotateCcw, Pencil } from 'lucide-react'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
+import { Check, ChevronDown, ChevronUp, GripVertical, Loader2, Save, RotateCcw, Pencil, Trash2 } from 'lucide-react'
 import type { ProductWithCategory } from '@/lib/types'
 
 interface ProductOrderBoardProps {
@@ -24,6 +34,8 @@ export function ProductOrderBoard({ products }: ProductOrderBoardProps) {
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  const [deleteId, setDeleteId] = useState<string | null>(null)
+  const [isDeleting, setIsDeleting] = useState(false)
 
   useEffect(() => {
     setOrderedProducts(products)
@@ -61,6 +73,29 @@ export function ProductOrderBoard({ products }: ProductOrderBoardProps) {
 
       ;[next[currentIndex], next[targetIndex]] = [next[targetIndex], next[currentIndex]]
       return next
+    })
+  }
+
+  const deleteProduct = async (id: string) => {
+    setIsDeleting(true)
+    setError('')
+    setSuccess('')
+
+    const supabase = createClient()
+    const { error: deleteError } = await supabase.from('products').delete().eq('id', id)
+
+    if (deleteError) {
+      setError('No se pudo eliminar el producto.')
+      setIsDeleting(false)
+      return
+    }
+
+    setOrderedProducts((prev) => prev.filter((item) => item.id !== id))
+    setDeleteId(null)
+    setIsDeleting(false)
+    setSuccess('Producto eliminado correctamente.')
+    startTransition(() => {
+      router.refresh()
     })
   }
 
@@ -220,13 +255,24 @@ export function ProductOrderBoard({ products }: ProductOrderBoardProps) {
                     </Button>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1">
                     <p className="text-xs text-muted-foreground">{product.code}</p>
                     <Button asChild type="button" variant="ghost" size="sm" className="h-7 px-2 text-xs">
                       <Link href={`/admin/productos/${product.id}`}>
                         <Pencil className="mr-1 h-3.5 w-3.5" />
                         Editar
                       </Link>
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="h-7 w-7 text-destructive hover:text-destructive"
+                      onClick={() => setDeleteId(product.id)}
+                      disabled={isDeleting || isSaving || isPending}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      <span className="sr-only">Eliminar</span>
                     </Button>
                   </div>
                 </div>
@@ -235,6 +281,27 @@ export function ProductOrderBoard({ products }: ProductOrderBoardProps) {
           ))}
         </div>
       </CardContent>
+
+      <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>¿Eliminar producto?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Esta acción no se puede deshacer. El producto será eliminado permanentemente del catálogo.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isDeleting}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => deleteId && deleteProduct(deleteId)}
+              disabled={isDeleting}
+              className="bg-destructive text-white hover:bg-destructive/90"
+            >
+              {isDeleting ? 'Eliminando...' : 'Eliminar'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   )
 }
