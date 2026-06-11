@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { getProductPath } from '@/lib/slug'
 import Image from 'next/image'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
@@ -223,7 +224,7 @@ export function ProductsTable({ products }: ProductsTableProps) {
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem asChild>
-                        <Link href={`/producto/${product.slug}`} target="_blank">
+                        <Link href={getProductPath(product.slug)} target="_blank">
                           <ExternalLink className="mr-2 h-4 w-4" />
                           Ver en sitio
                         </Link>

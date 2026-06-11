@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+import { SITE_LOGO } from '@/components/layout/logo'
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -28,6 +29,11 @@ export const metadata: Metadata = {
     description: 'Productos únicos para tu espacio. Casa Urbana — tu estilo, a tu manera.',
     type: 'website',
     locale: 'es_PA',
+    images: [SITE_LOGO],
+  },
+  icons: {
+    icon: SITE_LOGO,
+    apple: SITE_LOGO,
   },
 }
 

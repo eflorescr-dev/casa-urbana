@@ -9,13 +9,15 @@ import { RelatedProducts } from '@/components/product/related-products'
 import { ProductBreadcrumb } from '@/components/product/product-breadcrumb'
 import type { ProductWithCategory } from '@/lib/types'
 import { getSiteSettings } from '@/lib/get-site-settings'
+import { getProductPath, parseSlugParam } from '@/lib/slug'
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
-  const { slug } = await params
+  const { slug: rawSlug } = await params
+  const slug = parseSlugParam(rawSlug)
   const supabase = await createClient()
   
   const { data: product } = await supabase
@@ -43,7 +45,8 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  const { slug } = await params
+  const { slug: rawSlug } = await params
+  const slug = parseSlugParam(rawSlug)
   const supabase = await createClient()
 
   const { data: product } = await supabase
@@ -63,7 +66,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const headersList = await headers()
   const host = headersList.get('host') || ''
   const protocol = headersList.get('x-forwarded-proto') || 'https'
-  const productUrl = `${protocol}://${host}/producto/${typedProduct.slug}`
+  const productUrl = `${protocol}://${host}${getProductPath(typedProduct.slug)}`
 
   return (
     <div className="min-h-screen">

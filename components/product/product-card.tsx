@@ -4,6 +4,7 @@ import { MessageCircle } from 'lucide-react'
 import type { ProductWithCategory } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { buildProductWhatsAppUrl, formatProductPrice } from '@/lib/whatsapp-product'
+import { getProductPath } from '@/lib/slug'
 
 interface ProductCardProps {
   product: ProductWithCategory
@@ -41,7 +42,7 @@ export function ProductCard({
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-muted sm:aspect-square">
         <Link
-          href={`/producto/${product.slug}`}
+          href={getProductPath(product.slug)}
           className="absolute inset-0 z-0 block"
           aria-label={`Ver ${product.name}`}
         >
@@ -72,7 +73,7 @@ export function ProductCard({
 
       <div className="flex flex-1 flex-col border-t border-border/60 px-3 py-2.5 sm:px-3.5 sm:py-3">
         <Link
-          href={`/producto/${product.slug}`}
+          href={getProductPath(product.slug)}
           className="block flex-1 space-y-0.5 transition-colors duration-300 group-hover:text-foreground/80"
         >
           <h3 className="line-clamp-2 text-[13px] font-normal leading-snug text-foreground sm:text-sm">

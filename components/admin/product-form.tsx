@@ -21,21 +21,11 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Category, Product } from '@/lib/types'
 import { FEATURED_PRODUCTS_HOME_LIMIT } from '@/lib/featured-products.constants'
+import { generateSlug, sanitizeSlug } from '@/lib/slug'
 
 interface ProductFormProps {
   product?: Product
   categories: Category[]
-}
-
-function generateSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .trim()
 }
 
 function generateCode(): string {
@@ -156,7 +146,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
     const productData = {
       name: formData.name,
       code: formData.code,
-      slug: formData.slug || generateSlug(formData.name),
+      slug: sanitizeSlug(formData.slug || formData.name),
       description: formData.description || null,
       price: parseFloat(formData.price),
       display_order: parsedDisplayOrder,

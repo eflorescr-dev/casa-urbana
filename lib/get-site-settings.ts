@@ -15,6 +15,7 @@ const defaults: SiteSettings = {
   city: '',
   country: 'Costa Rica',
   instagram_url: '',
+  tiktok_url: 'https://www.tiktok.com/@tiendacasaurbana',
   facebook_url: '',
   whatsapp_message: 'Hola, vi su catálogo en Casa Urbana y me gustaría recibir más información.',
   updated_at: '',

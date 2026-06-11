@@ -1,5 +1,7 @@
 import Link from 'next/link'
+import { Logo } from '@/components/layout/logo'
 import { Phone, MapPin, Mail, Instagram } from 'lucide-react'
+import { TikTokIcon } from '@/components/icons/tiktok-icon'
 import { getSiteSettings } from '@/lib/get-site-settings'
 import { getCategories } from '@/lib/get-categories'
 
@@ -16,11 +18,7 @@ export async function Footer() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="space-y-4">
-            <Link href="/" className="inline-block">
-              <span className="font-[family-name:var(--font-playfair)] text-2xl font-semibold tracking-tight text-foreground">
-                Casa Urbana
-              </span>
-            </Link>
+            <Logo imageClassName="w-24 sm:w-28" />
             <p className="text-sm leading-relaxed text-muted-foreground">
               Productos con estilo para espacios que cuentan tu historia.
             </p>
@@ -120,6 +118,17 @@ export async function Footer() {
                   aria-label="Instagram"
                 >
                   <Instagram className="h-5 w-5" />
+                </a>
+              )}
+              {settings.tiktok_url && (
+                <a
+                  href={settings.tiktok_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  aria-label="TikTok"
+                >
+                  <TikTokIcon />
                 </a>
               )}
             </div>

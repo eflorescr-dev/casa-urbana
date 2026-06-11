@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { Menu, X, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Logo } from '@/components/layout/logo'
 import { cn } from '@/lib/utils'
 
 const navigation = [
@@ -18,12 +19,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 lg:px-8">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <span className="font-[family-name:var(--font-playfair)] text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-            Casa Urbana
-          </span>
-        </Link>
+        <Logo priority />
 
         {/* Desktop Navigation */}
         <div className="hidden lg:flex lg:items-center lg:gap-8">

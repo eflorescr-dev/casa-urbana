@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Loader2, Save, Phone, Mail, MapPin, Instagram, MessageCircle } from 'lucide-react'
+import { TikTokIcon } from '@/components/icons/tiktok-icon'
 import type { SiteSettings } from '@/lib/types'
 
 interface ContactSettingsProps {
@@ -23,6 +24,7 @@ export function ContactSettings({ settings }: ContactSettingsProps) {
     city: settings.city,
     country: settings.country,
     instagram_url: settings.instagram_url,
+    tiktok_url: settings.tiktok_url,
     whatsapp_message: settings.whatsapp_message,
   })
   const [isSaving, setIsSaving] = useState(false)
@@ -187,6 +189,18 @@ export function ContactSettings({ settings }: ContactSettingsProps) {
               value={form.instagram_url}
               onChange={(e) => update('instagram_url', e.target.value)}
               placeholder="https://instagram.com/casaurbana"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="tiktok_url" className="flex items-center gap-1.5">
+              <TikTokIcon className="h-3.5 w-3.5" />
+              TikTok
+            </Label>
+            <Input
+              id="tiktok_url"
+              value={form.tiktok_url}
+              onChange={(e) => update('tiktok_url', e.target.value)}
+              placeholder="https://www.tiktok.com/@tiendacasaurbana"
             />
           </div>
         </CardContent>

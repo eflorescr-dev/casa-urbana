@@ -30,20 +30,10 @@ import {
 import { Plus, Pencil, Trash2, Loader2 } from 'lucide-react'
 import type { Category } from '@/lib/types'
 import { cn } from '@/lib/utils'
+import { generateSlug, sanitizeSlug } from '@/lib/slug'
 
 interface CategoriesManagerProps {
   categories: Category[]
-}
-
-function generateSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .trim()
 }
 
 export function CategoriesManager({ categories }: CategoriesManagerProps) {
@@ -95,7 +85,7 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
 
     const categoryData = {
       name: formData.name,
-      slug: formData.slug || generateSlug(formData.name),
+      slug: sanitizeSlug(formData.slug || formData.name),
       description: formData.description || null,
     }
 

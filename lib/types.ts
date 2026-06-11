@@ -45,6 +45,7 @@ export interface SiteSettings {
   city: string
   country: string
   instagram_url: string
+  tiktok_url: string
   facebook_url: string
   whatsapp_message: string
   updated_at: string
